@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>코드 업로드 · 코드 빈칸 학습</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header__left">
+      <a href="index.html" class="btn btn-outline">← 연습으로 돌아가기</a>
+    </div>
+    <div class="app-header__center">
+      <span class="progress-text">내 코드를 업로드해서 따라 입력 연습하기</span>
+    </div>
+    <div class="app-header__right"></div>
+  </header>
+
+  <main class="form-page">
+    <section class="panel">
+      <h2 class="section-title">1. 제목</h2>
+      <input type="text" id="titleInput" class="input" placeholder="예: 오늘 실습한 코드">
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">2. 코드 업로드</h2>
+      <p class="field-hint">
+        파일을 여러 개 선택하면 파일마다 하나씩 연습 화면이 만들어집니다 (순서는 선택한 순서를 따릅니다).
+        zip 파일은 먼저 압축을 풀고 그 안의 코드 파일들을 선택해주세요. 직접 붙여넣어도 됩니다.
+      </p>
+      <input type="file" id="codeFiles" multiple>
+      <textarea id="codeText" class="textarea" rows="10" placeholder="코드를 여기에 붙여넣어도 됩니다..."></textarea>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">3. AI로 설명 자동 생성 (선택)</h2>
+      <p class="field-hint">
+        켜면 코드를 의미 단위로 나누고, 각 부분이 무슨 개념/원리인지 설명을 자동으로 붙여줍니다.
+        API 키나 서버 없이 <strong>이 브라우저 안에서</strong> AI 모델(Gemma)이 직접 돌아갑니다.
+        처음 켤 때 모델 파일을 내려받아서 시간이 좀 걸리고(수백 MB~수 GB), 이후엔 캐시돼서 빨라집니다.
+        컴퓨터 사양에 따라 느리거나 지원되지 않을 수 있습니다 (최신 Chrome/Edge 권장).
+      </p>
+      <label class="checkbox-label">
+        <input type="checkbox" id="aiToggle">
+        AI로 설명 자동 생성하기
+      </label>
+      <div id="aiOptions" class="ai-options" hidden>
+        <label class="field-label" for="modelSelect">모델 크기</label>
+        <select id="modelSelect" class="select">
+          <option value="gemma-2-2b-it-q4f16_1-MLC" selected>Gemma 2 2B (균형, 권장)</option>
+          <option value="gemma-2-9b-it-q4f16_1-MLC">Gemma 2 9B (고품질, 느리고 용량 큼)</option>
+        </select>
+      </div>
+      <p id="webgpuWarning" class="status-area is-error" hidden>
+        이 브라우저는 WebGPU를 지원하지 않아 브라우저 내 AI 기능을 쓸 수 없습니다.
+        최신 Chrome이나 Edge에서 시도해보세요. (AI 없이 코드 업로드는 계속 쓸 수 있습니다.)
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">4. 시작</h2>
+      <p class="field-hint">
+        AI를 켜지 않으면 업로드한 코드 전체가 빈 화면 하나로 시작해서, "힌트 보기"로 원본을 옅은
+        회색으로 띄워놓고 따라 입력하는 방식입니다. AI를 켰으면 여러 블록으로 나뉘고 블록마다
+        설명이 함께 붙습니다.
+      </p>
+      <button id="startBtn" class="btn btn-primary generate-btn" type="button">연습 시작하기</button>
+      <div id="statusArea" class="status-area" aria-live="polite"></div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">저장된 내 코드</h2>
+      <ul id="savedList" class="saved-list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="upload.js"></script>
+</body>
+</html>
